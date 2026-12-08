@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Tech Radar Application Stylesheet
+   ========================================================================== */
+
+/* 1. Global Reset & Theme Variables */
+:root {
+    --bg-color: #0f172a;
+    --surface-color: #1e293b;
+    --border-color: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    
+    /* Radar Ring Palette */
+    --ring-adopt: #10b981;  /* Green */
+    --ring-trial: #06b6d4;  /* Cyan */
+    --ring-assess: #f59e0b; /* Amber */
+    --ring-hold: #ef4444;   /* Red */
+  
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    line-height: 1.5;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  #root {
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  /* 2. Utility & Layout Containers */
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+  }
+  
+  .radar-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  @media (min-width: 1024px) {
+    .radar-layout {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  
+  /* 3. Radar Canvas & SVG Components */
+  .radar-container {
+    position: relative;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  }
+  
+  .radar-svg {
+    width: 100%;
+    height: auto;
+    max-width: 700px;
+  }
+  
+  /* Blips (Points on the Radar) */
+  .blip {
+    cursor: pointer;
+    transition: transform 0.2s ease, fill 0.2s ease;
+  }
+  
+  .blip:hover {
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+  }
+  
+  .blip-label {
+    font-size: 10px;
+    fill: var(--text-primary);
+    pointer-events: none;
+    font-weight: 600;
+  }
+  
+  /* 4. Ring Status Badges */
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+  }
+  
+  .badge-adopt { background-color: var(--ring-adopt); }
+  .badge-trial { background-color: var(--ring-trial); }
+  .badge-assess { background-color: var(--ring-assess); }
+  .badge-hold { background-color: var(--ring-hold); }
+  
+  /* 5. Tech Blip List & Sidebar */
+  .sidebar {
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-height: 700px;
+    overflow-y: auto;
+  }
+  
+  .blip-item {
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  
+  .blip-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-color);
+  }
+  
+  .blip-item.active {
+    background-color: rgba(59, 130, 246, 0.15);
+    border-color: #3b82f6;
+  }
+  
+  .blip-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .blip-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  
+  /* 6. Form & Inputs (Search / Filter) */
+  .input-search {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    box-sizing: border-box;
+  }
+  
+  .input-search:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
